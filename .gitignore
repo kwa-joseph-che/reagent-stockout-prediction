@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+models/*.pkl
+!models/.gitkeep
+.ipynb_checkpoints/
+.DS_Store
