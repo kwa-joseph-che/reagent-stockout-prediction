@@ -1,0 +1,69 @@
+{
+  "rows": 102340,
+  "facilities": 5,
+  "reagents": 28,
+  "date_range": [
+    "2024-01-01",
+    "2025-12-31"
+  ],
+  "stockout_rate_pct": 10.59,
+  "expired_units": 5876,
+  "forecasting": {
+    "Moving average (7d)": {
+      "MAE": 4.488,
+      "RMSE": 7.365,
+      "MAPE_pct": 103.44
+    },
+    "Ridge regression": {
+      "MAE": 3.855,
+      "RMSE": 5.798,
+      "MAPE_pct": 76.25
+    },
+    "Gradient boosting (HistGB)": {
+      "MAE": 2.849,
+      "RMSE": 4.17,
+      "MAPE_pct": 41.03
+    }
+  },
+  "classification": {
+    "precision": 0.744,
+    "recall": 0.819,
+    "F1": 0.78,
+    "ROC_AUC": 0.946,
+    "positive_rate_test": 0.264
+  },
+  "top_features": [
+    [
+      "days_of_stock",
+      0.2452
+    ],
+    [
+      "roll_mean_30",
+      0.008
+    ],
+    [
+      "roll_mean_14",
+      0.0072
+    ],
+    [
+      "sin_doy",
+      0.0032
+    ],
+    [
+      "cos_doy",
+      0.0029
+    ],
+    [
+      "days_to_expiry",
+      0.0021
+    ],
+    [
+      "roll_std_14",
+      0.0019
+    ],
+    [
+      "supplier_lead_time_days",
+      0.0011
+    ]
+  ]
+}
