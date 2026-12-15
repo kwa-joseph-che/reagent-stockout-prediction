@@ -12,7 +12,7 @@ def generate(seed=42,start="2024-01-01",end="2025-12-31"):
                 if delivered: expiry=d+pd.Timedelta(days=shelf)
                 season=1+ (0.55*np.sin((d.dayofyear-120)/365*2*np.pi) if "Malaria" in name else 0.15*np.sin((d.dayofyear-60)/365*2*np.pi))
                 dow=0.65 if d.weekday()>=5 else 1.0; spike=1.8 if rng.random()<0.004 else 1.0
-                demand=rng.poisson(max(0.1,base*fscale*season*dow*spike)); used=min(stock,demand); stock-=used
+                demand=rng.poisson(max(0.1,base*fscale*season*dow*spike)); used=int(min(stock,demand)); stock-=used
                 expired=int(rng.poisson(max(stock,0)*0.0002)); stock=max(0,stock-expired)
                 if d>=expiry and stock>0: expired=int(stock*rng.uniform(.1,.4)); stock-=expired; expiry=d+pd.Timedelta(days=shelf)
                 lead=int(np.clip(rng.normal(14,5),3,45))
